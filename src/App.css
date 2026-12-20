@@ -1,0 +1,174 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f8ff 0%, #e6e6fa 100%);
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.hangman-container {
+  text-align: center;
+  background: rgba(255, 250, 205, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 0 15px rgba(221, 160, 221, 0.2);
+  max-width: 650px;
+  width: 90%;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.hangman-container:hover {
+  transform: translateY(-5px);
+}
+
+h1 {
+  color: #dda0dd;
+  font-size: 2.5rem;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: 300;
+}
+
+.hangman-image img {
+  max-width: 220px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+  transition: transform 0.3s ease;
+}
+
+.hangman-image img:hover {
+  transform: scale(1.05);
+}
+
+.word-display p {
+  font-size: 2.2rem;
+  letter-spacing: 8px;
+  color: #98fb98;
+  margin-bottom: 25px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.guessed-letters p {
+  font-size: 1.3rem;
+  color: #ffb6c1;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.letter-button {
+  background-color: #dda0dd;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.letter-button:hover:not(:disabled) {
+  background-color: #ba55d3;
+}
+
+.letter-button:disabled {
+  background-color: #d3d3d3;
+  cursor: not-allowed;
+}
+
+.game-over p {
+  font-size: 1.6rem;
+  margin: 25px 0;
+  font-weight: 500;
+}
+
+.win {
+  color: #32cd32;
+  text-shadow: 0 1px 3px rgba(50, 205, 50, 0.3);
+}
+
+.lose {
+  color: #ff6347;
+  text-shadow: 0 1px 3px rgba(255, 99, 71, 0.3);
+}
+
+.reset-button {
+  background: linear-gradient(135deg, #dda0dd 0%, #ffb6c1 100%);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1.3rem;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.reset-button:hover {
+  background: linear-gradient(135deg, #ba55d3 0%, #ff69b4 100%);
+  transform: translateY(-2px);
+}
+
+.reset-button:active {
+  transform: translateY(0);
+}
+
+.message {
+  color: #ff6347;
+  font-size: 1.3rem;
+  margin: 15px 0;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hangman-container {
+    padding: 20px;
+    max-width: 95%;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .word-display p {
+    font-size: 1.8rem;
+    letter-spacing: 5px;
+  }
+
+  .hangman-image img {
+    max-width: 180px;
+  }
+
+  .reset-button {
+    font-size: 1.1rem;
+    padding: 10px 20px;
+  }
+}
